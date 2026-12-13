@@ -43,8 +43,8 @@ jobs:
           curl -fLsS --retry 4 --max-time 180 --proto '=https' --proto-redir '=https' "$(jq -r '.assets[0].browser_download_url' "$entry")" -o "$apk"
           test "$(stat -c%s "$apk")" = "$(jq -r '.assets[0].size' "$entry")"
           test "sha256:$(sha256sum "$apk" | cut -d' ' -f1)" = "$(jq -r '.assets[0].digest' "$entry")"
-          signer=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -1)
-          "$signer" verify --print-certs "$apk" > certificate.txt
+          signer="$ANDROID_HOME/build-tools/36.0.0/apksigner"
+          "$signer" verify --print-certs "$apk" | tee certificate.txt
           grep -Fx 'Signer #1 certificate SHA-256 digest: 60ba66fac4b4413af10eaa8c5b536ebe12fadb8bb33902c4a0ec7fb65e1361b2' certificate.txt
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
         with:
