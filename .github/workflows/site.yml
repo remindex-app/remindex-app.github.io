@@ -2,8 +2,6 @@ name: Publish Android download
 on:
   push:
     branches: [main]
-  release:
-    types: [published, released]
   workflow_dispatch:
 permissions:
   contents: read

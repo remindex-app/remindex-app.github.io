@@ -1,0 +1,16 @@
+name: Refresh download after a stable release
+on:
+  release:
+    types: [published]
+permissions:
+  actions: write
+jobs:
+  refresh:
+    if: github.event.release.prerelease == false && github.event.release.draft == false
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy from the protected Pages branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh workflow run site.yml --repo remindex-app/remindex-app.github.io --ref main
